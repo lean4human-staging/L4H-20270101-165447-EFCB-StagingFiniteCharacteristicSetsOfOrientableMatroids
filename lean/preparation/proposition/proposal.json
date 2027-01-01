@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite set $P$ of primes, including the empty set, occurs as the set of characteristics in which a finite orientable matroid is linearly representable. More precisely, for each finite list of primes with set of entries $P$, show that there is one finite orientable matroid $M$ such that, for every $q\\in\\mathbb{N}$, a field of characteristic $q$ represents $M$ if and only if $q\\in P$. This excludes characteristic zero and every prime outside the list.",
+      "id": "classification",
+      "lean_fragment": "let occurs := fun (primes : List ℕ) =>\n    ∃ (n : ℕ) (M : Matroid (Fin n)),\n      M.E = Set.univ ∧ orientable n M ∧\n        ∀ q : ℕ, hasCharacteristic n M q ↔ q ∈ primes\n  ∀ primes : List ℕ, (∀ p ∈ primes, Nat.Prime p) → occurs primes",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a finite ground set $E$ of size $n$ and allow any rank $r$. A representation over a field $K$ assigns a vector in $K^n$ to each element. A subset is independent exactly when its indexed vectors are linearly independent. This dimension suffices since the vectors span a space of dimension at most $n$.",
+      "id": "representations",
+      "lean_fragment": "let hasCharacteristic := fun (n : ℕ) (M : Matroid (Fin n)) (q : ℕ) =>\n    ∃ (K : Type) (field : Field K),\n      letI : Field K := field\n      ringChar K = q ∧\n        ∃ v : Fin n → (Fin n → K),\n          ∀ I : Set (Fin n), M.Indep I ↔ LinearIndepOn K v I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Orientability means there is a nonzero alternating sign map $\\chi:E^r\\to\\{-1,0,1\\}$ supported exactly on orderings of bases. For $r\\ge 2$, any tuple $X$ of length $r-2$ and any $a,b,c,d\\in E$, write $[ab]=\\chi(X,a,b)$ and likewise for the other pairs. The three values $[ab][cd]$, $-[ac][bd]$, $[ad][bc]$ must all vanish or include both signs. Rank zero allows the empty tuple. Membership in $P$ ignores order and repeated entries.",
+      "id": "orientation",
+      "lean_fragment": "let orientable := fun (n : ℕ) (M : Matroid (Fin n)) =>\n    ∃ (rank : ℕ) (chi : (Fin rank → Fin n) → ℤ),\n      (∀ tuple, chi tuple = -1 ∨ chi tuple = 0 ∨ chi tuple = 1) ∧\n      (∃ tuple, chi tuple ≠ 0) ∧\n      (∀ tuple (i j : Fin rank), i ≠ j →\n        chi (tuple ∘ Equiv.swap i j) = -(chi tuple)) ∧\n      (∀ tuple, chi tuple ≠ 0 ↔ Function.Injective tuple ∧ M.IsBase (Set.range tuple)) ∧\n      (∀ (k : ℕ), k + 2 = rank →\n        ∀ (initial : Fin k → Fin n) (a b c d : Fin n),\n          let bracket := fun (e f : Fin n) =>\n            chi (fun index =>\n              if inside : index.val < k then initial ⟨index.val, inside⟩\n              else if index.val = k then e else f)\n          let x := bracket a b * bracket c d\n          let y := -(bracket a c * bracket b d)\n          let z := bracket a d * bracket b c\n          (x = 0 ∧ y = 0 ∧ z = 0) ∨\n            ((x = 1 ∨ y = 1 ∨ z = 1) ∧ (x = -1 ∨ y = -1 ∨ z = -1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a64dfb27cf2e8583f486b6a1a7105f639288598",
+  "reading": {
+    "en": {
+      "contribution": "A proof would verify the explicit answer for all finite sets, including zero permitted characteristics, with the same matroid excluding every outside characteristic.",
+      "credit": "Santiago Morales asked Question 5.2. His paper supplies the singleton case and the coordinate method. The extension to arbitrary finite sets is a later Lean4Human maintenance argument.",
+      "motivation": "The paper constructs an orientable matroid for each individual prime. It asks which finite sets occur when a single matroid must work for every characteristic in the set.",
+      "statement": "Every finite set $P$ of primes, including the empty set, occurs as the set of characteristics in which a finite orientable matroid is linearly representable. More precisely, for each finite list of primes with set of entries $P$, show that there is one finite orientable matroid $M$ such that, for every $q\\in\\mathbb{N}$, a field of characteristic $q$ represents $M$ if and only if $q\\in P$. This excludes characteristic zero and every prime outside the list.",
+      "title": "Staging test of finite characteristic sets of orientable matroids"
+    },
+    "zh": {
+      "contribution": "证明将验证所有有限素数集都能实现，包含空集，同时排除集合外的全部表示特征。",
+      "credit": "Santiago Morales 提出问题五点二，并在论文中给出单素数情形和坐标方法。对任意有限素数集的推广见后续 Lean4Human 勘误论证。",
+      "motivation": "原论文分别为单个素数构造了可定向拟阵。问题五点二要求每个有限集合由同一拟阵同时实现集合内所有特征。",
+      "statement": "每个有限素数集 $P$ 都是某个有限可定向拟阵的线性表示特征集，空集也包括在内。具体地，对任意有限素数列表，设其元素构成集合 $P$。证明存在一个有限可定向拟阵 $M$，对每个 $q\\in\\mathbb{N}$，存在特征为 $q$ 的域可表示 $M$ 当且仅当 $q\\in P$。这排除了特征零和列表之外的每个素数。",
+      "title": "预发布测试用题｜可定向拟阵的有限表示特征集"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20270101-165447-EFCB-StagingFiniteCharacteristicSetsOfOrientableMatroids",
+  "review_scope": {
+    "boundary_cases": "An empty list asks for a matroid with no field representation. Repetition and reordering change no membership. Zero never belongs to a prime list. The sign relation is requested precisely when the rank is at least two.",
+    "correspondence": {
+      "conclusion": "For every permitted list there is a single finite orientable matroid. For every natural number the existence of a representation in that characteristic is equivalent to membership in the list.",
+      "correspondence": "The final universal quantifier asserts the classification directly. The matroid occurs before the characteristic quantifier and the field within it. The bidirectional test covers both witnesses inside the list and exclusions outside it.",
+      "definitions": "An alternating chirotope gives the orientation. A vector indexed by each ground element represents the matroid over a field when linear independence agrees with matroid independence on every subset. The characteristic set records all such field characteristics.",
+      "hypotheses": "Only primality of all entries of a finite list is required. There is no positivity requirement on the list length and no fixed rank bound. All elements of the ambient finite type belong to the ground set.",
+      "reviewer": "site-review-uY9JBTKiHcNWnURWh20Xf_ReNaWdbwEjIml6t0XZAxU",
+      "scope": "The answer concerns linear representations over some field in each permitted characteristic. It leaves other questions about rank three, minimum size and algebraic representability outside the assertion.",
+      "source_statement": "Question 5.2 asks which finite sets of primes occur as the exact characteristic sets of finite orientable matroids. The subsequent correction note answers every finite prime set and treats the empty set separately."
+    },
+    "dependencies": "The repository pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The Lean statement uses Matroid, IsBase, Indep, Equiv.swap, Nat.Prime, Field, ringChar and LinearIndepOn. No conjecture or solution is an input.",
+    "domains": "Lists cover all finite sets. Fin n models a ground set up to relabelling. Vectors of length n suffice since n vectors span at most n dimensions. The finitely many matrix entries generate a small subfield preserving the zero and nonzero minors.",
+    "nonvacuity": "The empty list and the list containing two both satisfy the assumptions. The note gives a rank-four witness for the empty set and, for nonempty sets, a rank-eight construction with an independent label per nonzero option.",
+    "preparer": "site-publication-3a64dfb27cf2e8583f486b6a1a7105f639288598",
+    "reviewer": "site-review-uY9JBTKiHcNWnURWh20Xf_ReNaWdbwEjIml6t0XZAxU",
+    "source_sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108",
+    "target_digest": "cc98ca5bbd17eb9afeec392edc87e6fee02fcb819e5d38151546efa4b48588ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Morales"
+    ],
+    "locator": "Section 5, Question 5.2, page 11.",
+    "path": "README.md",
+    "prior_credit": "Morales posed the question and proved the single-prime case. The proof uses the relaxation result attributed there to Edmonds and Mandel. The later maintenance note extends the coordinate scheme to several choices on each line and gives the full classification. No priority is claimed.",
+    "revision": "3a64dfb27cf2e8583f486b6a1a7105f639288598",
+    "sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108"
+  },
+  "source_digest": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108",
+  "sources": {
+    "README.md": {
+      "sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Adapted from Lean4Human EC56 (Apache-2.0), revision c54d86f9e8c9a63f75324be5aeeca26509086ee8.\n-- The classification here specifies the answer for every prime list.\ndef wishpool_target_prop : Prop :=\n  let orientable := fun (n : ℕ) (M : Matroid (Fin n)) =>\n    ∃ (rank : ℕ) (chi : (Fin rank → Fin n) → ℤ),\n      (∀ tuple, chi tuple = -1 ∨ chi tuple = 0 ∨ chi tuple = 1) ∧\n      (∃ tuple, chi tuple ≠ 0) ∧\n      (∀ tuple (i j : Fin rank), i ≠ j →\n        chi (tuple ∘ Equiv.swap i j) = -(chi tuple)) ∧\n      (∀ tuple, chi tuple ≠ 0 ↔ Function.Injective tuple ∧ M.IsBase (Set.range tuple)) ∧\n      (∀ (k : ℕ), k + 2 = rank →\n        ∀ (initial : Fin k → Fin n) (a b c d : Fin n),\n          let bracket := fun (e f : Fin n) =>\n            chi (fun index =>\n              if inside : index.val < k then initial ⟨index.val, inside⟩\n              else if index.val = k then e else f)\n          let x := bracket a b * bracket c d\n          let y := -(bracket a c * bracket b d)\n          let z := bracket a d * bracket b c\n          (x = 0 ∧ y = 0 ∧ z = 0) ∨\n            ((x = 1 ∨ y = 1 ∨ z = 1) ∧ (x = -1 ∨ y = -1 ∨ z = -1)))\n  let hasCharacteristic := fun (n : ℕ) (M : Matroid (Fin n)) (q : ℕ) =>\n    ∃ (K : Type) (field : Field K),\n      letI : Field K := field\n      ringChar K = q ∧\n        ∃ v : Fin n → (Fin n → K),\n          ∀ I : Set (Fin n), M.Indep I ↔ LinearIndepOn K v I\n  let occurs := fun (primes : List ℕ) =>\n    ∃ (n : ℕ) (M : Matroid (Fin n)),\n      M.E = Set.univ ∧ orientable n M ∧\n        ∀ q : ℕ, hasCharacteristic n M q ↔ q ∈ primes\n  ∀ primes : List ℕ, (∀ p ∈ primes, Nat.Prime p) → occurs primes\n",
+    "state": "preparing",
+    "target_digest": "cc98ca5bbd17eb9afeec392edc87e6fee02fcb819e5d38151546efa4b48588ed"
+  },
+  "target_id": "proposition"
+}
