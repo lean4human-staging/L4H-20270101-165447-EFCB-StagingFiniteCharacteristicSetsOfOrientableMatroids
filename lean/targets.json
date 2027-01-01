@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cc98ca5bbd17eb9afeec392edc87e6fee02fcb819e5d38151546efa4b48588ed",
-      "source": {
-        "revision": "3a64dfb27cf2e8583f486b6a1a7105f639288598",
-        "path": "README.md",
-        "sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108",
-        "authors": [
-          "Santiago Morales"
-        ],
-        "locator": "Section 5, Question 5.2, page 11.",
-        "prior_credit": "Morales posed the question and proved the single-prime case. The proof uses the relaxation result attributed there to Edmonds and Mandel. The later maintenance note extends the coordinate scheme to several choices on each line and gives the full classification. No priority is claimed."
-      },
       "reading": {
         "en": {
           "statement": "Every finite set $P$ of primes, including the empty set, occurs as the set of characteristics in which a finite orientable matroid is linearly representable. More precisely, for each finite list of primes with set of entries $P$, show that there is one finite orientable matroid $M$ such that, for every $q\\in\\mathbb{N}$, a field of characteristic $q$ represents $M$ if and only if $q\\in P$. This excludes characteristic zero and every prime outside the list.",
@@ -35,7 +23,43 @@
           "title": "预发布测试用题｜可定向拟阵的有限表示特征集",
           "value": "给出完整分类，逐个有限集合核验同一个拟阵的所有可表示特征和不能表示的特征。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "An empty list asks for a matroid with no field representation. Repetition and reordering change no membership. Zero never belongs to a prime list. The sign relation is requested precisely when the rank is at least two.",
+        "correspondence": {
+          "conclusion": "For every permitted list there is a single finite orientable matroid. For every natural number the existence of a representation in that characteristic is equivalent to membership in the list.",
+          "correspondence": "The final universal quantifier asserts the classification directly. The matroid occurs before the characteristic quantifier and the field within it. The bidirectional test covers both witnesses inside the list and exclusions outside it.",
+          "definitions": "An alternating chirotope gives the orientation. A vector indexed by each ground element represents the matroid over a field when linear independence agrees with matroid independence on every subset. The characteristic set records all such field characteristics.",
+          "hypotheses": "Only primality of all entries of a finite list is required. There is no positivity requirement on the list length and no fixed rank bound. All elements of the ambient finite type belong to the ground set.",
+          "reviewer": "site-review-uY9JBTKiHcNWnURWh20Xf_ReNaWdbwEjIml6t0XZAxU",
+          "scope": "The answer concerns linear representations over some field in each permitted characteristic. It leaves other questions about rank three, minimum size and algebraic representability outside the assertion.",
+          "source_statement": "Question 5.2 asks which finite sets of primes occur as the exact characteristic sets of finite orientable matroids. The subsequent correction note answers every finite prime set and treats the empty set separately."
+        },
+        "dependencies": "The repository pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The Lean statement uses Matroid, IsBase, Indep, Equiv.swap, Nat.Prime, Field, ringChar and LinearIndepOn. No conjecture or solution is an input.",
+        "domains": "Lists cover all finite sets. Fin n models a ground set up to relabelling. Vectors of length n suffice since n vectors span at most n dimensions. The finitely many matrix entries generate a small subfield preserving the zero and nonzero minors.",
+        "evidence": {
+          "audit_sha256": "eacd5cd4c313903d0878061b1f8550cf612c5a5fdb769239c3e1a35ad26af31b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9319f64679218b4a633ba573480a6380f5188028da1906f84067c1c1308b48e7"
+        },
+        "nonvacuity": "The empty list and the list containing two both satisfy the assumptions. The note gives a rank-four witness for the empty set and, for nonempty sets, a rank-eight construction with an independent label per nonzero option.",
+        "preparer": "site-publication-3a64dfb27cf2e8583f486b6a1a7105f639288598",
+        "reviewer": "site-review-uY9JBTKiHcNWnURWh20Xf_ReNaWdbwEjIml6t0XZAxU",
+        "source_sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108",
+        "target_digest": "cc98ca5bbd17eb9afeec392edc87e6fee02fcb819e5d38151546efa4b48588ed"
+      },
+      "source": {
+        "authors": [
+          "Santiago Morales"
+        ],
+        "locator": "Section 5, Question 5.2, page 11.",
+        "path": "README.md",
+        "prior_credit": "Morales posed the question and proved the single-prime case. The proof uses the relaxation result attributed there to Edmonds and Mandel. The later maintenance note extends the coordinate scheme to several choices on each line and gives the full classification. No priority is claimed.",
+        "revision": "3a64dfb27cf2e8583f486b6a1a7105f639288598",
+        "sha256": "120926be291dae71d616bcb921250aba3b8a61b2ad49cbbae43ab668ad28c108"
+      },
+      "state": "ready",
+      "target_digest": "cc98ca5bbd17eb9afeec392edc87e6fee02fcb819e5d38151546efa4b48588ed"
     }
   }
 }
